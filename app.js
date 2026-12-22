@@ -1365,13 +1365,6 @@
       })
     );
 
-    el.querySelectorAll("[data-copy-quest-prompt]").forEach((b) =>
-      b.addEventListener("click", () => {
-        const quest = state.quests.find((q) => q.id === b.getAttribute("data-copy-quest-prompt"));
-        if (quest) copyAiPrompt(quest.problemId ? getProblemById(quest.problemId) : null, quest);
-      })
-    );
-
     el.querySelectorAll("[data-extend-quest]").forEach((b) =>
       b.addEventListener("click", () => {
         const quest = state.quests.find((q) => q.id === b.getAttribute("data-extend-quest"));
@@ -1481,10 +1474,7 @@
         ` : ""}
 
         <div class="row-between" style="padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap; gap:8px;">
-          <div class="row gap-sm wrap">
-            <button class="btn btn-spark compact" data-copy-quest-prompt="${esc(q.id)}">${icon("copy")} Copy AI Solve Prompt</button>
-            <button class="btn btn-ghost compact" data-extend-quest="${esc(q.id)}">+48h Extend</button>
-          </div>
+          <button class="btn btn-ghost compact" data-extend-quest="${esc(q.id)}">+48h Extend</button>
           <button class="btn btn-danger compact" data-abandon-quest="${esc(q.id)}">${icon("trash")} Abandon Quest</button>
         </div>
       </article>
@@ -1896,7 +1886,6 @@
       <button class="btn btn-ghost compact" id="btn-dossier-bookmark" style="${saved ? "color:var(--accent); border-color:var(--accent-border);" : ""}">
         ${icon("bookmark")} ${saved ? "Saved" : "Bookmark"}
       </button>
-      <button class="btn btn-ghost compact" id="btn-dossier-ai">${icon("copy")} Copy AI Prompt</button>
       <button class="btn btn-spark compact" id="btn-dossier-spark">${icon("sparkles")} Spark</button>
       <button class="btn ${isActiveQuest ? "btn-success" : "btn-primary"}" style="flex:1;" id="btn-dossier-accept">
         ${isActiveQuest ? `${icon("flag")} Active Quest` : `${icon("rocket")} Accept Challenge`}
@@ -1931,7 +1920,6 @@
       toggleBookmark(p.id);
       openDossier(p.id);
     });
-    document.getElementById("btn-dossier-ai").addEventListener("click", () => copyAiPrompt(p, null));
     document.getElementById("btn-dossier-spark").addEventListener("click", () => openSparkModal(p));
     document.getElementById("btn-dossier-accept").addEventListener("click", () => {
       closeDossier();
@@ -1945,37 +1933,6 @@
 
     document.getElementById("dossier-backdrop").hidden = false;
     document.getElementById("dossier-drawer").hidden = false;
-  }
-
-  async function copyAiPrompt(problem, quest = null) {
-    const title = quest ? quest.title : (problem ? problem.title : "TerraQuest Problem");
-    const lines = [
-      `Help me solve this TerraQuest challenge step by step:`,
-      ``,
-      `**Challenge:** ${title}`,
-      problem ? `**Domain:** ${getCategory(problem.category).name} | **Scope:** ${getDifficulty(problem.difficulty).label}` : null,
-      quest ? `**Sprint Mode:** ${quest.sprintLabel}` : null,
-      problem ? `\n**Problem Summary:**\n${problem.summary}` : null,
-      problem && (problem.rootCauses || []).length ? `\n**Root Causes:**\n${problem.rootCauses.map((r) => `- ${r}`).join("\n")}` : null,
-      problem && (problem.currentGaps || []).length ? `\n**Unmet Gaps / Opportunity:**\n${problem.currentGaps.map((g) => `- ${g}`).join("\n")}` : null,
-      quest ? `\n**Current Milestones:**\n${quest.milestones.map((m) => `- [${m.done ? "x" : " "}] ${m.title}`).join("\n")}` : null,
-      ``,
-      `Please propose the sharpest MVP architecture, tech stack, and first concrete coding step so we can build it together! (Keep it non-cybersecurity.)`
-    ].filter((x) => x !== null).join("\n");
-
-    try {
-      await navigator.clipboard.writeText(lines);
-      toast("AI Solve Prompt copied — paste it into chat!", "success");
-      window.TQ_AUDIO.check();
-    } catch {
-      openModal(
-        "AI Solve Prompt",
-        `<p class="muted" style="margin:0; font-size:12.5px;">Copy and paste this brief into chat so we can solve it together:</p>
-         <div class="code-box">${esc(lines)}</div>`,
-        `<button class="btn btn-primary" id="m-ok">Done</button>`
-      );
-      document.getElementById("m-ok").addEventListener("click", closeModal);
-    }
   }
 
   function closeDossier() {
