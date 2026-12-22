@@ -259,23 +259,29 @@
     </footer>
   </section>
 
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
   <div class="app-shell">
     <!-- Sidebar Navigation -->
-    <aside class="sidebar" aria-label="Primary navigation">
-      <button class="brand brand-btn" id="btn-show-landing" title="View animated front page" type="button">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
-            <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2" opacity="0.9"/>
-            <ellipse cx="14" cy="14" rx="5" ry="11" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
-            <path d="M3.5 14h21" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
-            <circle cx="19" cy="9" r="3" fill="var(--accent)"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">TerraQuest</span>
-          <span class="brand-sub">Problem → Build Arena</span>
-        </div>
-      </button>
+    <aside class="sidebar" id="app-sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand-row">
+        <button class="brand brand-btn" id="btn-show-landing" title="View animated front page" type="button">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2" opacity="0.9"/>
+              <ellipse cx="14" cy="14" rx="5" ry="11" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+              <path d="M3.5 14h21" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+              <circle cx="19" cy="9" r="3" fill="var(--accent)"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">TerraQuest</span>
+            <span class="brand-sub">Problem → Build Arena</span>
+          </div>
+        </button>
+        <button class="icon-btn sidebar-close-btn" id="btn-close-sidebar" type="button" aria-label="Close navigation menu">
+          <span data-icon="x"></span>
+        </button>
+      </div>
 
       <nav class="nav-list">
         <button class="nav-item active" data-view="dashboard">
@@ -319,6 +325,9 @@
     <div class="main-wrap">
       <header class="topbar">
         <div class="topbar-left">
+          <button class="icon-btn menu-toggle-btn" id="btn-open-sidebar" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <span data-icon="menu"></span>
+          </button>
           <div class="page-heading">
             <h1 id="page-title">Mission Control</h1>
             <p id="page-subtitle" class="page-subtitle">Spot real problems. Spark sharp ideas. Ship meaningful builds.</p>
@@ -329,11 +338,11 @@
           <button class="btn btn-ghost compact" id="btn-sync-live" title="Sync live global & engineering problems directly from NASA EONET, USGS, BBC Science, DEV Community, Hacker News & GitHub Issues (no backend needed)">
             <span class="sync-dot" id="sync-dot"></span>
             <span data-icon="radio"></span>
-            <span class="btn-text-hide-sm" id="sync-label">Sync Live</span>
+            <span class="btn-label" id="sync-label">Sync Live</span>
           </button>
           <button class="btn btn-primary compact" id="btn-log-problem">
             <span data-icon="plus"></span>
-            <span class="btn-text-hide-sm">Log Problem</span>
+            <span class="btn-label">Log Problem</span>
           </button>
           <button class="icon-btn" id="btn-audio-toggle" title="Toggle sound effects" aria-label="Toggle sound effects">
             <span data-icon="volume"></span>

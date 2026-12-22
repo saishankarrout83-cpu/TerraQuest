@@ -93,6 +93,7 @@ html, body {
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.5;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -329,11 +330,40 @@ a:hover {
   background: linear-gradient(90deg, #10b981, #06b6d4);
 }
 
+.sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sidebar-close-btn,
+.menu-toggle-btn {
+  display: none;
+  flex-shrink: 0;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.62);
+  backdrop-filter: blur(4px);
+  z-index: 68;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
 /* Main Area */
 .main-wrap {
   flex: 1;
   margin-left: var(--sidebar-w);
   min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
 }
@@ -1004,6 +1034,25 @@ a:hover {
   gap: 16px;
 }
 
+.card,
+.problem-card,
+.quest-card,
+.boss-card,
+.idea-card,
+.kpi-card,
+.filters-bar,
+.notice-bar,
+.hero-banner,
+.problems-grid,
+.dash-grid,
+.kpi-grid,
+.kanban-grid,
+.boss-grid,
+.badges-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .problem-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -1013,6 +1062,8 @@ a:hover {
   flex-direction: column;
   gap: 11px;
   cursor: pointer;
+  width: 100%;
+  overflow: hidden;
   transition: border-color 0.16s, transform 0.16s, background 0.16s;
   position: relative;
 }
@@ -2522,20 +2573,132 @@ body.landing-open .mobile-nav {
 }
 
 @media (max-width: 900px) {
-  .sidebar { display: none; }
-  .mobile-nav { display: flex; }
-  .main-wrap { margin-left: 0; }
-  .topbar { padding: 0 16px; }
-  .content { padding: 16px 16px 96px; }
+  .menu-toggle-btn {
+    display: grid;
+  }
+  .sidebar-close-btn {
+    display: grid;
+  }
+  .sidebar {
+    display: flex;
+    width: min(286px, 84vw);
+    transform: translateX(-105%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 75;
+    box-shadow: var(--shadow-lg);
+    overflow-y: auto;
+  }
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+  body.sidebar-open {
+    overflow: hidden;
+  }
+  .mobile-nav {
+    display: flex;
+    height: auto;
+    min-height: 60px;
+  }
+  .mobile-nav-item {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 4px;
+    font-size: 11px;
+  }
+  .main-wrap { margin-left: 0; width: 100%; }
+  .topbar {
+    height: auto;
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .topbar-left {
+    flex: 1;
+    min-width: 100%;
+  }
+  .page-heading {
+    min-width: 0;
+    flex: 1;
+  }
+  .page-heading h1 {
+    font-size: 18px;
+  }
+  .page-subtitle {
+    font-size: 11.5px;
+  }
+  .topbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .topbar-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+  .topbar-actions .btn-label {
+    display: inline;
+  }
+  .content { padding: 14px 14px 96px; width: 100%; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-banner { grid-template-columns: 1fr; }
+  .hero-banner { grid-template-columns: 1fr; padding: 18px 16px; }
   .hero-right { align-items: stretch; min-width: 0; }
   .badges-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .btn-text-hide-sm { display: none; }
 }
 
 @media (max-width: 620px) {
-  .problems-grid, .boss-grid, .kanban-grid { grid-template-columns: 1fr; }
+  .problems-grid, .boss-grid, .kanban-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .filters-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+  }
+  .filters-bar .search-wrap {
+    grid-column: 1 / -1;
+    min-width: 0;
+    width: 100%;
+  }
+  .filters-bar .select {
+    width: 100%;
+    min-width: 0;
+    font-size: 12.5px;
+  }
+  .filters-bar .select:last-child {
+    grid-column: 1 / -1;
+  }
+  .problem-card {
+    padding: 14px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .problem-title {
+    font-size: 14.5px;
+    overflow-wrap: anywhere;
+  }
+  .problem-summary {
+    overflow-wrap: anywhere;
+  }
+  .problem-card-top {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  .problem-card-top > .row {
+    min-width: 0;
+    flex: 1;
+  }
+  .problem-card-top .icon-btn {
+    flex-shrink: 0;
+  }
+  .problem-card-foot {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .form-grid { grid-template-columns: 1fr; }
   .field.span-2 { grid-column: span 1; }
   .sprint-grid { grid-template-columns: 1fr; }

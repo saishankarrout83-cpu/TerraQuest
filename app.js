@@ -40,6 +40,7 @@
     copy: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
     arrowRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
     arrowLeft: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`,
+    menu: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
     cpu: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>`
   };
 
@@ -455,8 +456,29 @@
     });
   }
 
+  function openSidebar() {
+    const sb = document.getElementById("app-sidebar");
+    const bd = document.getElementById("sidebar-backdrop");
+    const btn = document.getElementById("btn-open-sidebar");
+    if (sb) sb.classList.add("is-open");
+    if (bd) bd.hidden = false;
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    document.body.classList.add("sidebar-open");
+  }
+
+  function closeSidebar() {
+    const sb = document.getElementById("app-sidebar");
+    const bd = document.getElementById("sidebar-backdrop");
+    const btn = document.getElementById("btn-open-sidebar");
+    if (sb) sb.classList.remove("is-open");
+    if (bd) bd.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("sidebar-open");
+  }
+
   function navigate(view) {
     ui.view = view;
+    closeSidebar();
     window.scrollTo({ top: 0, behavior: "smooth" });
     render();
   }
@@ -2569,7 +2591,18 @@
       btn.addEventListener("click", enterApp);
     });
     const showLandingBtn = document.getElementById("btn-show-landing");
-    if (showLandingBtn) showLandingBtn.addEventListener("click", showLanding);
+    if (showLandingBtn) {
+      showLandingBtn.addEventListener("click", () => {
+        closeSidebar();
+        showLanding();
+      });
+    }
+    const openSidebarBtn = document.getElementById("btn-open-sidebar");
+    if (openSidebarBtn) openSidebarBtn.addEventListener("click", openSidebar);
+    const closeSidebarBtn = document.getElementById("btn-close-sidebar");
+    if (closeSidebarBtn) closeSidebarBtn.addEventListener("click", closeSidebar);
+    const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+    if (sidebarBackdrop) sidebarBackdrop.addEventListener("click", closeSidebar);
     const landingThemeBtn = document.getElementById("btn-landing-theme");
     if (landingThemeBtn) {
       landingThemeBtn.addEventListener("click", () => {
@@ -2602,7 +2635,10 @@
 
     document.getElementById("btn-sync-live").addEventListener("click", () => syncLiveFeeds());
     document.getElementById("btn-log-problem").addEventListener("click", openLogProblemModal);
-    document.getElementById("btn-open-spark").addEventListener("click", () => openSparkModal());
+    document.getElementById("btn-open-spark").addEventListener("click", () => {
+      closeSidebar();
+      openSparkModal();
+    });
 
     document.getElementById("btn-close-dossier").addEventListener("click", closeDossier);
     document.getElementById("dossier-backdrop").addEventListener("click", closeDossier);
@@ -2615,6 +2651,7 @@
       if (e.key === "Escape") {
         closeModal();
         closeDossier();
+        closeSidebar();
       }
     });
 
