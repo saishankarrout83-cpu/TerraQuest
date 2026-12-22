@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TerraQuest — Global Problem Tracker &amp; Builder Challenge Arena</title>
+  <meta name="description" content="Track real-world problems around the globe, capture project ideas, and turn urgent challenges into gamified builder sprints." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Animated Front Page / Landing Showcase -->
+  <section id="landing-screen" class="landing-screen" aria-label="Welcome to TerraQuest">
+    <div class="landing-bg" aria-hidden="true">
+      <div class="landing-orb orb-amber"></div>
+      <div class="landing-orb orb-cyan"></div>
+      <div class="landing-orb orb-violet"></div>
+      <div class="landing-grid"></div>
+      <div class="landing-particles" id="landing-particles"></div>
+    </div>
+
+    <header class="landing-nav">
+      <div class="brand" style="padding:0;">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2" opacity="0.9"/>
+            <ellipse cx="14" cy="14" rx="5" ry="11" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+            <path d="M3.5 14h21" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+            <circle cx="19" cy="9" r="3" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">TerraQuest</span>
+          <span class="brand-sub">Problem → Build Arena</span>
+        </div>
+      </div>
+      <div class="row gap-sm">
+        <a class="btn btn-ghost compact btn-text-hide-sm" href="#landing-features">Features</a>
+        <button class="icon-btn" id="btn-landing-theme" title="Switch theme" aria-label="Switch theme">
+          <span data-icon="sun"></span>
+        </button>
+        <button class="btn btn-primary compact" data-enter-app="1">
+          <span>Enter App</span>
+          <span data-icon="arrowRight"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="landing-hero">
+      <div class="landing-copy">
+        <div class="landing-pill reveal-hero" style="--delay: 0.05s">
+          <span class="pulse-live-dot"></span>
+          <span>LIVE GLOBAL &amp; ENGINEERING RADAR</span>
+        </div>
+
+        <h1 class="landing-title reveal-hero" style="--delay: 0.14s">
+          <span class="landing-title-shimmer">TerraQuest</span>
+        </h1>
+
+        <div class="landing-type-row reveal-hero" style="--delay: 0.24s">
+          <span class="landing-type-prefix">&gt;_</span>
+          <span class="landing-typewriter" id="landing-typewriter">Track real-world problems.</span>
+          <span class="landing-caret" aria-hidden="true"></span>
+        </div>
+
+        <p class="landing-desc reveal-hero" style="--delay: 0.34s">
+          Discover urgent global &amp; software engineering challenges happening right now, capture high-leverage project ideas, and turn real problems into gamified builder sprints — straight from your browser, with zero backend required.
+        </p>
+
+        <div class="landing-ctas reveal-hero" style="--delay: 0.44s">
+          <button class="btn btn-primary landing-cta-main" data-enter-app="1">
+            <span data-icon="rocket"></span>
+            <span>Launch Mission Control</span>
+          </button>
+          <a class="btn btn-ghost landing-cta-sec" href="#landing-features">
+            <span>Explore Features</span>
+            <span data-icon="arrowRight"></span>
+          </a>
+        </div>
+
+        <div class="landing-trust reveal-hero" style="--delay: 0.54s">
+          <span>NASA EONET</span>
+          <span>·</span>
+          <span>USGS</span>
+          <span>·</span>
+          <span>BBC Science</span>
+          <span>·</span>
+          <span>DEV Community</span>
+          <span>·</span>
+          <span>Hacker News</span>
+          <span>·</span>
+          <span>GitHub OSS</span>
+        </div>
+      </div>
+
+      <div class="landing-visual reveal-hero" style="--delay: 0.22s" aria-hidden="true">
+        <div class="orbital-stage">
+          <svg viewBox="0 0 360 360" class="orbital-svg">
+            <defs>
+              <radialGradient id="globeCoreGrad" cx="38%" cy="34%" r="68%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+                <stop offset="48%" stop-color="#1e293b" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#090d16" stop-opacity="0.98"/>
+              </radialGradient>
+              <radialGradient id="globeHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <circle cx="180" cy="180" r="168" fill="url(#globeHalo)" />
+
+            <!-- Outer rotating orbit rings -->
+            <g class="orbit-ring-1">
+              <ellipse cx="180" cy="180" rx="154" ry="56" transform="rotate(-18 180 180)" fill="none" stroke="rgba(245,158,11,0.45)" stroke-width="1.4" stroke-dasharray="6 6"/>
+              <circle cx="330" cy="146" r="5" fill="#f59e0b"/>
+            </g>
+            <g class="orbit-ring-2">
+              <ellipse cx="180" cy="180" rx="146" ry="64" transform="rotate(24 180 180)" fill="none" stroke="rgba(6,182,212,0.4)" stroke-width="1.3" stroke-dasharray="4 7"/>
+              <circle cx="52" cy="126" r="4.5" fill="#06b6d4"/>
+            </g>
+
+            <!-- Core Sphere -->
+            <circle cx="180" cy="180" r="102" fill="url(#globeCoreGrad)" stroke="rgba(148,163,184,0.34)" stroke-width="1.4"/>
+            <g class="globe-meridians" stroke="rgba(148,163,184,0.2)" stroke-width="1" fill="none">
+              <ellipse cx="180" cy="180" rx="44" ry="102"/>
+              <ellipse cx="180" cy="180" rx="78" ry="102"/>
+              <path d="M84 146h192M78 180h204M84 214h192"/>
+              <path d="M106 112h148M106 248h148"/>
+            </g>
+
+            <!-- Pulsing Hotspot Beacons -->
+            <g class="beacon b1"><circle cx="144" cy="150" r="5" fill="#ef4444"/><circle class="beacon-ring" cx="144" cy="150" r="12" fill="none" stroke="#ef4444" stroke-width="1.6"/></g>
+            <g class="beacon b2"><circle cx="212" cy="138" r="4.5" fill="#f59e0b"/><circle class="beacon-ring" cx="212" cy="138" r="11" fill="none" stroke="#f59e0b" stroke-width="1.6"/></g>
+            <g class="beacon b3"><circle cx="228" cy="198" r="4.5" fill="#10b981"/><circle class="beacon-ring" cx="228" cy="198" r="11" fill="none" stroke="#10b981" stroke-width="1.6"/></g>
+            <g class="beacon b4"><circle cx="152" cy="222" r="4.5" fill="#38bdf8"/><circle class="beacon-ring" cx="152" cy="222" r="11" fill="none" stroke="#38bdf8" stroke-width="1.6"/></g>
+          </svg>
+
+          <!-- Floating Glass Signal Cards -->
+          <div class="float-card fc-1">
+            <span class="fc-tag live">LIVE SYNC</span>
+            <strong>6 Public Feeds</strong>
+            <span class="fc-sub">Zero backend needed</span>
+          </div>
+          <div class="float-card fc-2">
+            <span class="fc-tag xp">BOSS QUEST</span>
+            <strong>+600 XP Sprint</strong>
+            <span class="fc-sub">CI Log Distiller</span>
+          </div>
+          <div class="float-card fc-3">
+            <span class="fc-tag vault">IDEA VAULT</span>
+            <strong>Quick-Win Matrix</strong>
+            <span class="fc-sub">Impact × Feasibility</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Counter Strip -->
+    <div class="landing-stats scroll-reveal">
+      <div class="landing-stat">
+        <div class="stat-num" data-count="26" data-suffix="+">0</div>
+        <div class="stat-label">Curated Problem Briefs</div>
+      </div>
+      <div class="landing-stat">
+        <div class="stat-num" data-count="6" data-suffix="">0</div>
+        <div class="stat-label">Live Direct Browser Feeds</div>
+      </div>
+      <div class="landing-stat">
+        <div class="stat-num" data-count="12" data-suffix="">0</div>
+        <div class="stat-label">Unlockable Builder Badges</div>
+      </div>
+      <div class="landing-stat">
+        <div class="stat-num" data-count="100" data-suffix="%">0</div>
+        <div class="stat-label">Client-Side &amp; Free</div>
+      </div>
+    </div>
+
+    <!-- Infinite Ticker Marquee -->
+    <div class="landing-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Climate &amp; Weather</span><b>◆</b>
+        <span>Water &amp; Sanitation</span><b>◆</b>
+        <span>AI Reliability</span><b>◆</b>
+        <span>Web Performance</span><b>◆</b>
+        <span>Food &amp; Agriculture</span><b>◆</b>
+        <span>Open-Source Issues</span><b>◆</b>
+        <span>Health &amp; Care</span><b>◆</b>
+        <span>Local-First Productivity</span><b>◆</b>
+        <span>Urban Mobility</span><b>◆</b>
+        <span>DevTools &amp; CI/CD</span><b>◆</b>
+        <span>Climate &amp; Weather</span><b>◆</b>
+        <span>Water &amp; Sanitation</span><b>◆</b>
+        <span>AI Reliability</span><b>◆</b>
+        <span>Web Performance</span><b>◆</b>
+        <span>Food &amp; Agriculture</span><b>◆</b>
+        <span>Open-Source Issues</span><b>◆</b>
+        <span>Health &amp; Care</span><b>◆</b>
+        <span>Local-First Productivity</span><b>◆</b>
+        <span>Urban Mobility</span><b>◆</b>
+        <span>DevTools &amp; CI/CD</span><b>◆</b>
+      </div>
+    </div>
+
+    <!-- Scroll-Reveal Feature Grid -->
+    <section id="landing-features" class="landing-features">
+      <div class="landing-section-head scroll-reveal">
+        <span class="hero-eyebrow">Built For Builders</span>
+        <h2>From real-world signals to shipped prototypes</h2>
+        <p>Everything you need to spot problems worth solving, stay motivated like a game, and build real projects step by step.</p>
+      </div>
+
+      <div class="landing-feature-grid">
+        <article class="lf-card scroll-reveal" style="--delay:0.05s">
+          <div class="lf-icon" style="background:var(--info-soft); color:var(--info);" data-icon="globe"></div>
+          <h3>Interactive World Radar</h3>
+          <p>Explore pulsing urgency pins mapped to real coordinates worldwide, with instant category, region, and search filters.</p>
+        </article>
+        <article class="lf-card scroll-reveal" style="--delay:0.12s">
+          <div class="lf-icon" style="background:var(--success-soft); color:var(--success);" data-icon="radio"></div>
+          <h3>Live Sync — Zero Backend</h3>
+          <p>Pulls NASA EONET, USGS, BBC Science, DEV Community, Hacker News, and GitHub OSS issues straight into your browser.</p>
+        </article>
+        <article class="lf-card scroll-reveal" style="--delay:0.19s">
+          <div class="lf-icon" style="background:var(--accent-soft); color:var(--accent);" data-icon="flag"></div>
+          <h3>Challenge Arena &amp; XP</h3>
+          <p>Launch 48h, 7-day, or 30-day sprints with live timers, Boss Missions, milestones, streaks, confetti, and portfolio case studies.</p>
+        </article>
+        <article class="lf-card scroll-reveal" style="--delay:0.26s">
+          <div class="lf-icon" style="background:var(--purple-soft); color:var(--purple);" data-icon="lightbulb"></div>
+          <h3>Idea Vault &amp; Spark</h3>
+          <p>Organize ideas in a Kanban pipeline, score them on an Impact × Feasibility matrix, and spin the Idea Spark Generator anytime.</p>
+        </article>
+        <article class="lf-card scroll-reveal" style="--delay:0.33s">
+          <div class="lf-icon" style="background:rgba(56,189,248,0.14); color:#38bdf8;" data-icon="cpu"></div>
+          <h3>Tech &amp; Engineering Focus</h3>
+          <p>Dedicated briefs for AI reliability, web speed, data tools, cloud waste, and open source — cybersecurity strictly excluded.</p>
+        </article>
+        <article class="lf-card scroll-reveal" style="--delay:0.40s">
+          <div class="lf-icon" style="background:var(--accent-soft); color:var(--accent);" data-icon="sparkles"></div>
+          <h3>1-Click AI Solve Prompt</h3>
+          <p>Copy a structured challenge brief straight from any Dossier or Active Quest so we can architect and code the solution together.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Final CTA Band -->
+    <footer class="landing-footer scroll-reveal">
+      <h2>Ready to solve something that matters?</h2>
+      <p>Your next portfolio project starts with one real problem.</p>
+      <button class="btn btn-primary landing-cta-main" data-enter-app="1">
+        <span data-icon="rocket"></span>
+        <span>Enter TerraQuest</span>
+      </button>
+    </footer>
+  </section>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <button class="brand brand-btn" id="btn-show-landing" title="View animated front page" type="button">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2" opacity="0.9"/>
+            <ellipse cx="14" cy="14" rx="5" ry="11" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+            <path d="M3.5 14h21" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+            <circle cx="19" cy="9" r="3" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">TerraQuest</span>
+          <span class="brand-sub">Problem → Build Arena</span>
+        </div>
+      </button>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" data-icon="layout"></span>
+          <span class="nav-label">Mission Control</span>
+        </button>
+        <button class="nav-item" data-view="radar">
+          <span class="nav-icon" data-icon="globe"></span>
+          <span class="nav-label">World Radar</span>
+          <span class="nav-pill" id="nav-problems-count">18</span>
+        </button>
+        <button class="nav-item" data-view="quests">
+          <span class="nav-icon" data-icon="flag"></span>
+          <span class="nav-label">Challenge Arena</span>
+          <span class="nav-pill accent" id="nav-quests-count">0</span>
+        </button>
+        <button class="nav-item" data-view="vault">
+          <span class="nav-icon" data-icon="lightbulb"></span>
+          <span class="nav-label">Idea Vault</span>
+          <span class="nav-pill" id="nav-ideas-count">0</span>
+        </button>
+        <button class="nav-item" data-view="progress">
+          <span class="nav-icon" data-icon="trophy"></span>
+          <span class="nav-label">Rank &amp; Badges</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card" id="sidebar-rank-card">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <div class="sidebar-foot">
+        <button class="btn btn-spark full" id="btn-open-spark">
+          <span data-icon="sparkles"></span>
+          <span>Idea Spark Generator</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-heading">
+            <h1 id="page-title">Mission Control</h1>
+            <p id="page-subtitle" class="page-subtitle">Spot real problems. Spark sharp ideas. Ship meaningful builds.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-ghost compact" id="btn-sync-live" title="Sync live global & engineering problems directly from NASA EONET, USGS, BBC Science, DEV Community, Hacker News & GitHub Issues (no backend needed)">
+            <span class="sync-dot" id="sync-dot"></span>
+            <span data-icon="radio"></span>
+            <span class="btn-text-hide-sm" id="sync-label">Sync Live</span>
+          </button>
+          <button class="btn btn-primary compact" id="btn-log-problem">
+            <span data-icon="plus"></span>
+            <span class="btn-text-hide-sm">Log Problem</span>
+          </button>
+          <button class="icon-btn" id="btn-audio-toggle" title="Toggle sound effects" aria-label="Toggle sound effects">
+            <span data-icon="volume"></span>
+          </button>
+          <button class="icon-btn" id="btn-theme-toggle" title="Switch light / dark theme" aria-label="Switch theme">
+            <span data-icon="moon"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="view-container">
+        <!-- Active view rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Problem Dossier Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="dossier-backdrop" hidden></div>
+  <aside class="dossier-drawer" id="dossier-drawer" aria-label="Problem dossier" hidden>
+    <div class="dossier-header">
+      <div id="dossier-badges" class="row gap-sm wrap"></div>
+      <button class="icon-btn" id="btn-close-dossier" aria-label="Close dossier">
+        <span data-icon="x"></span>
+      </button>
+    </div>
+    <div class="dossier-body" id="dossier-body"></div>
+    <div class="dossier-footer" id="dossier-footer"></div>
+  </aside>
+
+  <!-- Generic Modal Root -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card" id="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button class="icon-btn" id="btn-close-modal" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-item active" data-view="dashboard">
+      <span data-icon="layout"></span>
+      <span>Home</span>
+    </button>
+    <button class="mobile-nav-item" data-view="radar">
+      <span data-icon="globe"></span>
+      <span>Radar</span>
+    </button>
+    <button class="mobile-nav-item" data-view="quests">
+      <span data-icon="flag"></span>
+      <span>Quests</span>
+    </button>
+    <button class="mobile-nav-item" data-view="vault">
+      <span data-icon="lightbulb"></span>
+      <span>Ideas</span>
+    </button>
+    <button class="mobile-nav-item" data-view="progress">
+      <span data-icon="trophy"></span>
+      <span>Rank</span>
+    </button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
