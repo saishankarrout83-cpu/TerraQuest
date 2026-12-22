@@ -2608,70 +2608,39 @@ body.landing-open .mobile-nav {
   .main-wrap { margin-left: 0; width: 100%; }
   .topbar {
     height: auto;
-    padding: 8px 12px;
+    padding: 12px 14px;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 10px;
   }
   .topbar-left {
     flex: 1;
     min-width: 100%;
-    gap: 9px;
-  }
-  .menu-toggle-btn {
-    width: 31px;
-    height: 31px;
-  }
-  .menu-toggle-btn svg {
-    width: 15px;
-    height: 15px;
   }
   .page-heading {
     min-width: 0;
     flex: 1;
   }
   .page-heading h1 {
-    font-size: 15px;
-    line-height: 1.15;
+    font-size: 18px;
   }
   .page-subtitle {
-    font-size: 10.5px;
-    line-height: 1.25;
-    margin-top: 1px;
+    font-size: 11.5px;
   }
   .topbar-actions {
     width: 100%;
-    flex-wrap: nowrap;
-    gap: 5px;
+    flex-wrap: wrap;
+    gap: 7px;
   }
   .topbar-actions .btn {
     flex: 1 1 auto;
     justify-content: center;
-    padding: 5px 8px;
-    font-size: 11px;
-    gap: 5px;
-    min-height: 30px;
-  }
-  .topbar-actions .btn svg {
-    width: 13px;
-    height: 13px;
-  }
-  .topbar-actions .sync-dot {
-    width: 6px;
-    height: 6px;
-  }
-  .topbar-actions .icon-btn {
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-  }
-  .topbar-actions .icon-btn svg {
-    width: 14px;
-    height: 14px;
+    padding: 8px 11px;
+    font-size: 12px;
   }
   .topbar-actions .btn-label {
     display: inline;
   }
-  .content { padding: 12px 12px 92px; width: 100%; }
+  .content { padding: 14px 14px 96px; width: 100%; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-banner { grid-template-columns: 1fr; padding: 18px 16px; }
   .hero-right { align-items: stretch; min-width: 0; }
